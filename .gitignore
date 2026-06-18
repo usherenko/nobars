@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Editor / OS cruft
+*.swp
+.idea/
+.vscode/
+
+# Env / secrets (none today — guard for when code lands)
+.env
+.env.*
+*.key
