@@ -1,6 +1,6 @@
-# $BARS — Token Design (meme coin, real product)
+# $BAR0 — Token Design (meme coin, real product)
 
-> Reframe per [DECISIONS §0](DECISIONS.md): the brief said "not a meme." The owner overrode it. **$BARS is a meme coin.** The product is the moat that makes the meme credible; the token is the distribution game and the flex. Tokenomics therefore flip from the brief's VC cap table toward **fair-launch, community-heavy, locked-LP.**
+> Reframe per [DECISIONS §0](DECISIONS.md): the brief said "not a meme." The owner overrode it. **$BAR0 is a meme coin.** The product is the moat that makes the meme credible; the token is the distribution game and the flex. Tokenomics therefore flip from the brief's VC cap table toward **fair-launch, community-heavy, locked-LP.**
 
 ---
 
@@ -27,26 +27,26 @@ The **launch model** is the one thing not decided for you. Two axes:
 ## 1. Why the token exists (meme edition)
 
 Not "utility justifies the token." The honest version:
-- **Distribution & community** — the token is how a crowd becomes a movement. "Mine $BARS by relaying at the festival" is the on-ramp.
-- **The flex** — earning $BARS for being infrastructure is screenshottable status. Every earnings card is an ad (see UX.md).
+- **Distribution & community** — the token is how a crowd becomes a movement. "Mine $BAR0 by relaying at the festival" is the on-ramp.
+- **The flex** — earning $BAR0 for being infrastructure is screenshottable status. Every earnings card is an ad (see UX.md).
 - **Bootstrap incentive** — emissions get people to run the app *before* they personally need it, solving cold-start that kills free messengers.
-- **Sinks give it a flywheel** — priority/premium spending burns $BARS, tying real usage to scarcity. This is "meme utility": the utility's job is to feed the price/scarcity narrative, not to fund operations.
+- **Sinks give it a flywheel** — priority/premium spending burns $BAR0, tying real usage to scarcity. This is "meme utility": the utility's job is to feed the price/scarcity narrative, not to fund operations.
 
-## 2. Utility / sinks (where $BARS gets *spent and burned*)
+## 2. Utility / sinks (where $BAR0 gets *spent and burned*)
 
 | Sink | Mechanic | Burn? |
 |---|---|---|
-| **Priority routing** | basic messaging free/near-free; pay $BARS to jump the queue for urgent delivery | partial burn |
+| **Priority routing** | basic messaging free/near-free; pay $BAR0 to jump the queue for urgent delivery | partial burn |
 | **Premium features** | bigger payloads, broadcast/group channels, encrypted broadcast, temporary "pop-up" mesh rooms, location-based rooms | partial burn |
 | **Provisioning** | register hardware nodes, activate relays, buy bandwidth credits; **node/device IDs as cNFTs** | fee → treasury + burn |
 | **Staking** | operators stake to run trusted relays; slashable | locked, not burned |
 | **Governance** | vote on public-relay funding, sponsor coverage in specific zones | — |
 
-Design intent: **emissions flow out to relays; sinks pull $BARS back and burn part.** The ratio of those two is the health metric (§5).
+Design intent: **emissions flow out to relays; sinks pull $BAR0 back and burn part.** The ratio of those two is the health metric (§5).
 
 ## 3. Supply
 
-**Fixed supply: 1,000,000,000 $BARS** (a clean round meme number; no inflation beyond the fixed emission schedule).
+**Fixed supply: 1,000,000,000 $BAR0** (a clean round meme number; no inflation beyond the fixed emission schedule).
 
 **Allocation — meme/fair-launch model (replaces brief §4 VC table):**
 
@@ -81,7 +81,7 @@ Early = subsidy bootstraps the network. Late = rewards shift to *actual routing 
 
 ## 5. The subsidy → demand transition metric (named, per brief)
 
-> **Relay Demand Ratio (RDR)** = `(BARS spent on priority/premium + BARS burned via sinks) ÷ (BARS emitted as relay rewards)`, measured per epoch.
+> **Relay Demand Ratio (RDR)** = `(BAR0 spent on priority/premium + BAR0 burned via sinks) ÷ (BAR0 emitted as relay rewards)`, measured per epoch.
 
 - **RDR ≪ 1** → fully subsidy-driven (expected early; emissions are buying the network).
 - **RDR trending toward 1** → real demand is starting to fund the rewards.

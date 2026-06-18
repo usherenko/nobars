@@ -18,7 +18,7 @@ Four layers. The whole design rests on **where the line between off-chain and on
   relay attestations / witness reports ───────────────────────┼──▶ ✓ aggregated, root only
   reputation scores ──────────────────────────────────────────┼──▶ ✓ checkpoint root per epoch
                                                                │
-                                                               │    ✓ token transfers ($BARS)
+                                                               │    ✓ token transfers ($BAR0)
                                                                │    ✓ node/device registry (cNFT IDs)
                                                                │    ✓ staking + slashing
                                                                │    ✓ reward settlement (claims)
@@ -36,8 +36,8 @@ The phone client. Everything the user sees.
 - **Encrypted chat** — local rooms (geofenced/event channels), friend-to-friend DMs, broadcast announcements.
 - **Peer/node radar** — live view of who/what is in range; drives the bars-fill animation (see UX.md).
 - **Local store-and-forward** — outbound messages queue and ride any peer heading the right way; inbound messages for others are cached and re-emitted (TTL-bounded).
-- **Silent wallet** — embedded, seedless; shows "points" → $BARS progressively.
-- **BARS UX** — balance, earnings, spend on priority/premium.
+- **Silent wallet** — embedded, seedless; shows "points" → $BAR0 progressively.
+- **BAR0 UX** — balance, earnings, spend on priority/premium.
 
 **Identity split (critical):**
 - **Messaging identity** = ephemeral pairwise keys (Noise/Signal-style double-ratchet sessions). Rotates. Not tied to the wallet.
@@ -72,9 +72,9 @@ Output contract to Layer 4: `(epoch, zone) → { merkle_root, aggregate_payouts[
 
 Remembers who did the work and who gets paid. Programs/accounts (Anchor-style):
 
-- **$BARS SPL token** — the meme coin. Mint authority governed (see TOKEN.md).
+- **$BAR0 SPL token** — the meme coin. Mint authority governed (see TOKEN.md).
 - **Node registry** — operators register relays; **device IDs as compressed NFTs (cNFTs)** for cheap issuance at scale.
-- **Staking + slashing** — operators stake $BARS; dishonest relay/uptime → slash. Skin in the game.
+- **Staking + slashing** — operators stake $BAR0; dishonest relay/uptime → slash. Skin in the game.
 - **Reward settlement** — per (epoch, zone), program stores the Merkle root; nodes **claim** their leaf (pull-based, no gas for unclaimed). Compressed, batched.
 - **Reputation checkpoints** — per-epoch reputation root anchored for audit/dispute.
 - **Governance + treasury** — vote on coverage sponsorship, zone funding, parameter changes.
@@ -93,7 +93,7 @@ Remembers who did the work and who gets paid. Programs/accounts (Anchor-style):
 5. Relays along the path collect receipts + witness attestations  → Proof Layer.
 6. (interleaved) Challenge packets verify relays were honest; lazy relays earn nothing.
 7. End of epoch: Proof Layer aggregates the zone's receipts → Merkle root + payout set.
-8. A node with internet posts the root to Solana (one tx); honest relays CLAIM $BARS.
+8. A node with internet posts the root to Solana (one tx); honest relays CLAIM $BAR0.
 9. Reputation root + any slashing settle in the same batch.
 
 Message latency: milliseconds–seconds, fully offline.

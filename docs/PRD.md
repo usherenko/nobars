@@ -32,7 +32,7 @@
 - **Embedded seedless wallet**, "points" framing.
 - **Proof-of-Relay v0** — signed delivery receipts + randomized challenge packets + witness attestations + unique-pair scoring + anti-farming caps (see PROOF-OF-RELAY.md). Even the MVP must resist the festival being the easiest place on earth to farm.
 - **Per-epoch, per-zone settlement** to Solana; pull-based claims.
-- **Earn view** — "you relayed N messages for M people → X $BARS."
+- **Earn view** — "you relayed N messages for M people → X $BAR0."
 
 ### Identity
 - Embedded wallet (value identity) + cNFT for opt-in node operators.
@@ -65,8 +65,8 @@ Only disaster-adjacent feature allowed in v0: an **opt-in, best-effort, clearly-
 
 1. *As a festival-goer with no signal,* I open NoBars and within 30 seconds I'm messaging my crew over the mesh — no signup, no seed phrase, no internet.
 2. *As a user,* I watch my bars fill as more people around me join, and I get that the network is *the crowd*.
-3. *As someone who left the app running,* I find out I earned $BARS for carrying other people's messages — and I screenshot the "I was infrastructure" card.
-4. *As a node operator (power user),* I register my phone/relay, stake $BARS, and see coverage served + receipts + rewards + reputation.
+3. *As someone who left the app running,* I find out I earned $BAR0 for carrying other people's messages — and I screenshot the "I was infrastructure" card.
+4. *As a node operator (power user),* I register my phone/relay, stake $BAR0, and see coverage served + receipts + rewards + reputation.
 5. *As a skeptic,* I can't farm meaningful rewards by putting two phones in my pocket — the anti-farming design stops me.
 
 ---

@@ -1,7 +1,7 @@
 # NoBars
 
 > *"No towers. No bars. Still connected."*
-> A people-powered offline mesh messenger where nearby phones pass encrypted messages with no cell service — wrapped in a meme coin (**$BARS** on Solana) that pays you to be infrastructure.
+> A people-powered offline mesh messenger where nearby phones pass encrypted messages with no cell service — wrapped in a meme coin (**$BAR0** on Solana) that pays you to be infrastructure.
 
 **This repo is a design pass, not code.** Implementation comes after the design below is locked.
 
@@ -25,10 +25,23 @@
 | 2 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | The 4 layers and the exact on-chain / off-chain boundary. |
 | 3 | [docs/PRD.md](docs/PRD.md) | The festival MVP — what ships, what's explicitly out. |
 | 4 | [docs/PROOF-OF-RELAY.md](docs/PROOF-OF-RELAY.md) | The crux: threat model + reward function + settlement batching. |
-| 5 | [docs/TOKEN.md](docs/TOKEN.md) | $BARS as a meme coin: supply, emissions, sinks, subsidy→demand metric. |
+| 5 | [docs/TOKEN.md](docs/TOKEN.md) | $BAR0 as a meme coin: supply, emissions, sinks, subsidy→demand metric. |
 | 6 | [docs/UX.md](docs/UX.md) | Onboarding + the 5 core screens + the bars-fill identity system. |
 | 7 | [docs/RISKS.md](docs/RISKS.md) | Risk register, each with a concrete design mitigation. |
+| 8 | [docs/UI-ASCII.md](docs/UI-ASCII.md) | ASCII wireframes of the 5 screens + the off-chain↔Solana boundary. |
+
+## ▶ Interactive demo
+
+[`demo/index.html`](demo/index.html) — a self-contained, terminal-aesthetic **mesh + Solana simulator**. Open it in any browser (no build, no internet):
+
+- watch **bars fill from the crowd**, send messages that flood **hop-by-hop** across the ASCII mesh;
+- earn **$BAR0** for relaying — with live **anti-farming** (try the pocket-farm and lazy-relay buttons; both earn ≈0);
+- see the boundary in action: **off-chain receipts batch → one Solana settlement tx → claimable $BAR0**.
+
+```
+open demo/index.html        # macOS:  open demo/index.html
+```
 
 ## Status
 
-Design pass v0. Not started on code. The launch model in [TOKEN.md](docs/TOKEN.md) (fair-launch vs presale, degree of "meme") is the one decision still flagged for the owner to confirm.
+Design pass v0 + interactive demo. No production code yet. Ticker: **$BAR0** (domain: bar0). The launch model in [TOKEN.md](docs/TOKEN.md) (fair-launch vs presale, degree of "meme") is the one decision still flagged for the owner to confirm.

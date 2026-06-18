@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NoBars · $BAR0 — Festival Mesh Simulator</title>
+<style>
+  :root{
+    --green:#5cf2a3; --green-dim:#1f6e4a; --amber:#ffcf6b; --purple:#c79bff;
+    --pink:#ff7ad1; --bg:#04080a; --panel:#06110d; --line:#0e3026;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);}
+  body{
+    font-family:"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+    color:var(--green); display:flex; align-items:center; justify-content:center;
+    min-height:100vh; padding:14px; overflow-x:hidden;
+  }
+  /* CRT vibe */
+  .crt::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 2px,rgba(0,0,0,.18) 3px);
+    mix-blend-mode:multiply;
+  }
+  .crt::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:49;
+    background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);
+  }
+  .wrap{width:min(980px,100%);}
+  pre{margin:0; line-height:1.16; white-space:pre; text-shadow:0 0 6px rgba(92,242,163,.35);}
+  header{margin-bottom:8px;}
+  .title{color:var(--green); font-weight:700; letter-spacing:1px;}
+  .title b{color:var(--amber)}
+  .tag{color:var(--green-dim); font-size:12px; margin-top:2px;}
+  .stage{display:flex; gap:0; border:1px solid var(--line); background:var(--panel);
+         border-radius:8px; overflow:hidden;}
+  .col{padding:10px 12px;}
+  .mesh{flex:1 1 auto; border-right:0;}
+  .mesh pre{color:var(--green);}
+  .divider{display:flex; flex-direction:column; align-items:center; justify-content:center;
+           padding:6px 4px; background:#03110c; border-left:1px solid var(--line);
+           border-right:1px solid var(--line); min-width:70px; gap:6px;}
+  .divider .lab{writing-mode:vertical-rl; transform:rotate(180deg); font-size:10px;
+           letter-spacing:2px; color:var(--green-dim);}
+  .divider .lab.on{color:var(--purple);}
+  .arrows{font-size:13px; color:var(--green-dim); text-shadow:0 0 8px rgba(199,155,255,.4);}
+  .arrows.live{color:var(--purple); animation:flow .35s linear infinite;}
+  @keyframes flow{0%{opacity:.3}50%{opacity:1}100%{opacity:.3}}
+  .chain{flex:0 0 332px; background:#070713;}
+  .chain pre{color:var(--purple); text-shadow:0 0 6px rgba(199,155,255,.35);}
+  .logwrap{margin-top:8px; border:1px solid var(--line); background:#060d0a; border-radius:8px; padding:8px 12px;}
+  .logwrap pre{color:var(--amber); text-shadow:0 0 5px rgba(255,207,107,.25); font-size:12.5px; line-height:1.3; height:108px; overflow:hidden;}
+  .controls{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;}
+  button{font-family:inherit; font-size:12px; color:var(--green); background:#08160f;
+         border:1px solid var(--green-dim); padding:6px 9px; border-radius:5px; cursor:pointer;
+         text-shadow:0 0 4px rgba(92,242,163,.3);}
+  button:hover{background:#0d2418; border-color:var(--green);}
+  button .k{color:var(--amber); font-weight:700;}
+  button.warn{color:var(--pink); border-color:#5a1f43;}
+  button.warn:hover{background:#1b0a14;}
+  .foot{margin-top:8px; color:var(--green-dim); font-size:11px; line-height:1.5;}
+  .foot .warn{color:#b5557f;}
+  .blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+  /* infra card overlay */
+  .overlay{position:fixed; inset:0; z-index:60; background:rgba(2,6,8,.82);
+           display:none; align-items:center; justify-content:center;}
+  .overlay.show{display:flex}
+  .card pre{color:var(--amber); text-shadow:0 0 10px rgba(255,207,107,.5); font-size:15px; line-height:1.22;}
+  .card .hint{text-align:center; color:var(--green-dim); font-size:11px; margin-top:8px;}
+  @media (max-width:760px){
+    .stage{flex-direction:column}
+    .chain{flex-basis:auto}
+    .divider{flex-direction:row; min-width:0; writing-mode:initial}
+    .divider .lab{writing-mode:initial; transform:none}
+    pre{font-size:11px}
+  }
+</style>
+</head>
+<body class="crt">
+<div class="wrap">
+  <header>
+    <pre class="title" id="banner"></pre>
+    <div class="tag">no towers · no bars · still connected &nbsp;|&nbsp; bars fill from <b>people</b>, not towers &nbsp;|&nbsp; mining bandwidth, not blocks</div>
+  </header>
+
+  <div class="stage">
+    <div class="col mesh"><pre id="mesh"></pre></div>
+    <div class="divider">
+      <span class="lab">OFF-CHAIN · MESH</span>
+      <span class="arrows" id="arrows">│<br>│<br>│</span>
+      <span class="lab on">ON-CHAIN · SOLANA</span>
+    </div>
+    <div class="col chain"><pre id="chain"></pre></div>
+  </div>
+
+  <div class="logwrap"><pre id="log"></pre></div>
+
+  <div class="controls" id="controls"></div>
+
+  <div class="foot">
+    keys: <span class="blink">▮</span> click a button or press the highlighted letter ·
+    <span class="warn">best-effort coordination only — NoBars is not a 911 replacement and never guarantees delivery</span>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="card">
+    <pre id="card"></pre>
+    <div class="hint">press <b>I</b> to close · this is the screenshot the whole network spreads</div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ───────────────────────── NoBars festival mesh simulator ─────────────────────────
+   Left  = OFF-CHAIN mesh: phones relay encrypted messages with no internet.
+   Right = ON-CHAIN Solana: signed receipts batch per epoch → one settlement tx →
+           $BAR0 becomes claimable. The chain is NEVER on the message path.
+   Everything here is a toy model of the design in /docs — not production logic.        */
+
+const R = (n)=>Math.random()*n;
+const RI = (n)=>Math.floor(Math.random()*n);
+const hex = (n)=>Array.from({length:n},()=>"0123456789abcdef"[RI(16)]).join("");
+const HANDLES = ["raver","lumen","zara","kjunk","moth","pixel","nova","drift","echo","sol","vibe","frög","ko","mara","tilt","glow","bass","neon","fern","yuki"];
+
+/* ---- grid + tuning ---- */
+const RW=46, RH=19;            // radar size (chars)
+const RANGE=9;                 // "in range of you" radius (bars)
+const LINK=12;                 // routing adjacency radius
+const ASPECT=0.55;             // x-scale so circles look round in char cells
+const EPOCH_TICKS=120;         // ticks per epoch (~12s at 100ms)
+const BASE_REWARD=0.05;        // $BAR0 per honest relay (before pair-diminishing)
+
+/* ---- state ---- */
+const me = {id:"ME", x:RW/2, y:RH/2, vx:0, vy:0, handle:"you", me:true};
+let peers=[];
+let packets=[];                // {nodes:[...], t, kind, from, to, dead}
+let pairCount=new Map();       // antifarm: how many times I've relayed a given from>to pair
+let stats={relayed:0, served:new Set(), pending:0, pendingBar0:0, claimable:0, balance:0, rep:0.18};
+let chain={epoch:7, prog:0, settling:0, lastRoot:null, lastPayouts:0, txs:[]};
+let logLines=[];
+let flags={background:false, farm:false, paused:false};
+let tick=0, farmPair=null;
+
+/* ---- helpers ---- */
+function dist(a,b){const dx=(a.x-b.x)*ASPECT, dy=(a.y-b.y); return Math.hypot(dx,dy);}
+function nodes(){return [me,...peers];}
+function inRangeCount(){return peers.filter(p=>dist(p,me)<RANGE).length;}
+function log(s){logLines.push(s); if(logLines.length>40) logLines.shift();}
+
+function addPeer(near){
+  if(peers.length>=16){log("× crowd full (16) — mesh saturated"); return;}
+  const ang=R(Math.PI*2), rad= near? R(3)+2 : R(8)+4;
+  const x=Math.max(1,Math.min(RW-2, me.x+Math.cos(ang)*rad/ASPECT));
+  const y=Math.max(1,Math.min(RH-2, me.y+Math.sin(ang)*rad));
+  const p={id:hex(4), x, y, vx:R(0.5)-0.25, vy:R(0.4)-0.2,
+           handle:HANDLES[RI(HANDLES.length)], lazy:false, me:false};
+  peers.push(p); log("+ "+p.handle+" joined the mesh — bars rising"); return p;
+}
+function removePeer(){
+  if(!peers.length) return;
+  const p=peers.pop(); log("– "+p.handle+" left — fewer hops available");
+}
+
+/* build adjacency + BFS shortest path between two node objects */
+function path(src,dst){
+  const ns=nodes();
+  const adj=new Map(ns.map(n=>[n,[]]));
+  for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){
+    if(dist(ns[i],ns[j])<LINK){adj.get(ns[i]).push(ns[j]);adj.get(ns[j]).push(ns[i]);}
+  }
+  const q=[[src]], seen=new Set([src]);
+  while(q.length){
+    const p=q.shift(); const last=p[p.length-1];
+    if(last===dst) return p;
+    for(const nb of adj.get(last)) if(!seen.has(nb)){seen.add(nb); q.push([...p,nb]);}
+  }
+  return null;
+}
+
+function send(src,dst,kind){
+  if(!src||!dst||src===dst) return false;
+  const p=path(src,dst);
+  if(!p||p.length<2){ if(kind==="msg"&&src===me) log("✗ no route — message queued (store-and-forward)"); return false;}
+  packets.push({nodes:p, t:0, kind, from:src, to:dst, dead:false});
+  if(src===me) log("→ you sent a message · "+(p.length-1)+" hops to "+dst.handle);
+  return true;
+}
+
+/* I relayed a packet: mint a receipt (off-chain) with unique-pair diminishing returns */
+function iRelayed(pk){
+  const key=pk.from.id+">"+pk.to.id;
+  const c=pairCount.get(key)||0; pairCount.set(key,c+1);
+  let reward=BASE_REWARD/(1+c*0.9);           // breadth beats volume (antifarm)
+  if(flags.background) reward*=0.22;           // iOS background = throttled relay
+  reward=Math.max(0,reward);
+  stats.relayed++; stats.served.add(pk.from.id);
+  stats.pending++; stats.pendingBar0+=reward;
+  stats.rep=Math.min(1, stats.rep+0.004);
+  if(pk.kind==="farm")
+    log("⚠ pocket-farm relay · pair seen "+(c+1)+"× → +"+reward.toFixed(4)+" $BAR0 (capped)");
+  else
+    log("✓ you relayed for "+pk.from.handle+" → +"+reward.toFixed(4)+" $BAR0  [receipt #"+stats.pending+"]");
+}
+
+/* settle the epoch: batch all off-chain receipts into ONE Solana tx */
+function settle(force){
+  if(chain.settling>0) return;
+  if(stats.pending===0 && !force){ log("· epoch "+chain.epoch+" closed — no receipts to settle"); chain.epoch++; chain.prog=0; return; }
+  chain.settling=22; // animation ticks
+  chain.lastRoot="0x"+hex(4)+".."+hex(2);
+  chain.lastPayouts=stats.pending;
+  const amt=stats.pendingBar0;
+  log("▶ batching "+stats.pending+" receipts → merkle root "+chain.lastRoot);
+  setTimeout(()=>{
+    stats.claimable+=amt; stats.pendingBar0=0; stats.pending=0;
+    chain.txs.unshift("ep#"+chain.epoch+" · "+chain.lastPayouts+" payouts · tx "+hex(4)+"…"+hex(3));
+    if(chain.txs.length>4) chain.txs.pop();
+    log("✓ settled to Solana · 1 tx · "+chain.lastPayouts+" payouts · "+amt.toFixed(3)+" $BAR0 now claimable [K]");
+    chain.epoch++; chain.prog=0;
+  }, 700);
+}
+function claim(){
+  if(stats.claimable<=0){log("· nothing to claim yet — wait for epoch settle"); return;}
+  stats.balance+=stats.claimable;
+  log("$ claimed "+stats.claimable.toFixed(3)+" $BAR0 → wallet balance "+(stats.balance).toFixed(3));
+  stats.claimable=0;
+}
+
+function toggleLazy(){
+  const cand=peers.filter(p=>!p.lazy);
+  if(!cand.length){log("· all relays already honest"); return;}
+  const p=cand[RI(cand.length)]; p.lazy=true;
+  log("☠ "+p.handle+" went LAZY (accepts packets, drops them) — challenge traffic will catch it");
+}
+function challenge(){
+  const tgts=peers.filter(p=>path(me,p)); if(tgts.length<1){log("· no reachable node to challenge"); return;}
+  const dst=tgts[RI(tgts.length)];
+  if(send(me,dst,"challenge")) log("? challenge packet injected — indistinguishable from real traffic");
+}
+function farmDemo(){
+  flags.farm=!flags.farm;
+  if(flags.farm){
+    // two phones in one pocket, pinned right next to you so traffic routes through you
+    const a=addPeer(true), b=addPeer(true);
+    if(a&&b){a.x=me.x-2;a.y=me.y-1;b.x=me.x+2;b.y=me.y+1;a.vx=a.vy=b.vx=b.vy=0;a.handle="farmA";b.handle="farmB";farmPair=[a,b];}
+    log("⚠ POCKET-FARM demo ON — two colluding phones spam each other through you. Watch the reward collapse.");
+  }else{
+    if(farmPair){peers=peers.filter(p=>!farmPair.includes(p)); farmPair=null;}
+    log("· pocket-farm demo off");
+  }
+}
+function reset(){
+  peers=[];packets=[];pairCount=new Map();
+  stats={relayed:0,served:new Set(),pending:0,pendingBar0:0,claimable:0,balance:0,rep:0.18};
+  chain={epoch:7,prog:0,settling:0,lastRoot:null,lastPayouts:0,txs:[]};
+  logLines=[];flags={background:false,farm:false,paused:false};farmPair=null;
+  for(let i=0;i<6;i++) addPeer(false);
+  log("⟲ reset · 6 nearby phones · open NoBars, watch the bars fill");
+}
+
+/* ───────────────────────── simulation step ───────────────────────── */
+function step(){
+  if(flags.paused) return;
+  tick++;
+  // crowd drift
+  for(const p of peers){
+    if(farmPair&&farmPair.includes(p)) continue;
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<1||p.x>RW-2){p.vx*=-1;p.x=Math.max(1,Math.min(RW-2,p.x));}
+    if(p.y<1||p.y>RH-2){p.vy*=-1;p.y=Math.max(1,Math.min(RH-2,p.y));}
+    if(R(1)<0.03){p.vx+=R(0.2)-0.1;p.vy+=R(0.16)-0.08;
+      p.vx=Math.max(-0.5,Math.min(0.5,p.vx));p.vy=Math.max(-0.4,Math.min(0.4,p.vy));}
+  }
+  // ambient mesh traffic: random phone messages another; some route through you
+  const rate = flags.background?0.04:0.10;
+  if(peers.length>=2 && R(1)<rate){
+    const a=peers[RI(peers.length)], b=peers[RI(peers.length)];
+    send(a,b,"msg");
+  }
+  // farm spam
+  if(flags.farm&&farmPair&&R(1)<0.5){ send(farmPair[0],farmPair[1],"farm"); }
+  // advance packets
+  const speed=0.5;
+  for(const pk of packets){
+    const prev=Math.floor(pk.t);
+    pk.t+=speed;
+    const cur=Math.floor(pk.t);
+    if(cur>prev && cur<pk.nodes.length){
+      const node=pk.nodes[cur];
+      // lazy relay drops everything (except it can't tell challenges apart → gets caught)
+      if(node!==pk.to && node.lazy){
+        pk.dead=true;
+        if(pk.kind==="challenge"){ node.rep=0; log("✗ "+node.handle+" FAILED a challenge — reputation slashed, earns 0"); }
+        else log("✗ "+node.handle+" dropped a packet (lazy relay)");
+        continue;
+      }
+      if(node===me && cur<pk.nodes.length-0.0 && node!==pk.to){ iRelayed(pk); }
+    }
+    if(pk.t>=pk.nodes.length-1){
+      pk.dead=true;
+      if(pk.kind==="challenge"&&!pk.nodesFailed) { /* passed */ }
+    }
+  }
+  packets=packets.filter(pk=>!pk.dead);
+  // epoch clock
+  if(chain.settling>0) chain.settling--;
+  else { chain.prog+= 1/EPOCH_TICKS; if(chain.prog>=1) settle(false); }
+}
+
+/* ───────────────────────── rendering ───────────────────────── */
+function bars(){ // map in-range peer count → 0..5 signal bars
+  const n=inRangeCount();
+  return Math.max(0, Math.min(5, Math.round(n/2)));
+}
+function drawLine(g,a,b,ch){
+  let x0=Math.round(a.x),y0=Math.round(a.y),x1=Math.round(b.x),y1=Math.round(b.y);
+  const dx=Math.abs(x1-x0),dy=Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;
+  let err=dx-dy,guard=0;
+  while(guard++<200){
+    if(y0>=0&&y0<RH&&x0>=0&&x0<RW&&g[y0][x0]===" ") g[y0][x0]=ch;
+    if(x0===x1&&y0===y1)break;
+    const e2=2*err; if(e2>-dy){err-=dy;x0+=sx;} if(e2<dx){err+=dx;y0+=sy;}
+  }
+}
+function renderMesh(){
+  const g=Array.from({length:RH},()=>Array(RW).fill(" "));
+  const ns=nodes();
+  // edges (the mesh)
+  for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++)
+    if(dist(ns[i],ns[j])<LINK) drawLine(g,ns[i],ns[j],"·");
+  // nodes
+  for(const p of peers){
+    const x=Math.round(p.x),y=Math.round(p.y);
+    if(y>=0&&y<RH&&x>=0&&x<RW) g[y][x]= p.lazy?"x":(dist(p,me)<RANGE?"◉":"o");
+  }
+  // packets on top
+  for(const pk of packets){
+    const i=Math.min(pk.nodes.length-1,Math.floor(pk.t));
+    const j=Math.min(pk.nodes.length-1,i+1);
+    const f=pk.t-i, a=pk.nodes[i], b=pk.nodes[j];
+    const x=Math.round(a.x+(b.x-a.x)*f), y=Math.round(a.y+(b.y-a.y)*f);
+    if(y>=0&&y<RH&&x>=0&&x<RW) g[y][x]= pk.kind==="challenge"?"?":(pk.kind==="farm"?"$":"*");
+  }
+  const mx=Math.round(me.x),my=Math.round(me.y); g[my][mx]="@";
+  const map=g.map(r=>r.join("")).join("\n");
+
+  const n=inRangeCount(), b=bars();
+  const full = flags.background ? "▓" : "█";
+  const meter = Array.from({length:5},(_,i)=> i<b? full : "░").join("");
+  const big = Array.from({length:5},(_,i)=>{
+    const h = i<b ? "▁▃▄▆█"[i] : "·"; return h;
+  }).join(" ");
+  const bgTag = flags.background ? "  [BACKGROUND · iOS-limited relay]" : "";
+  const edge = "─".repeat(RW+2);
+  const boxed = map.split("\n").map(r=>"│ "+r.padEnd(RW," ")+" │").join("\n");
+
+  return (
+` ◈ MESH RADAR — you = @   in range = ◉   far = o   lazy = x   pkt = *${bgTag}
+┌${edge}┐
+${boxed}
+└${edge}┘
+   SIGNAL  ${meter}   ${big}   ${b}/5 bars
+   from ${n} phone(s) around you — not a single tower
+   ─────────────────────────────────────────────
+   relayed ${String(stats.relayed).padStart(3)} msgs   ·   served ${String(stats.served.size).padStart(2)} people
+   pending receipts ${String(stats.pending).padStart(3)} (off-chain)   rep ${repBar(stats.rep)}`
+  );
+}
+function repBar(r){const n=Math.round(r*5);return Array.from({length:5},(_,i)=>i<n?"▇":"░").join("");}
+
+function renderChain(){
+  const fill=Math.round(chain.prog*16);
+  const prog = chain.settling>0
+    ? "  ◇ BATCH SETTLING ▶▶▶ writing to Solana"
+    : "  ["+"▓".repeat(fill)+"░".repeat(16-fill)+"]  epoch closes soon";
+  const txs = chain.txs.length? chain.txs.map(t=>"   • "+t).join("\n") : "   • (no settlements yet)";
+  const root = chain.lastRoot? chain.lastRoot : "—";
+  return (
+` ◆ SOLANA — settlement layer
+   the chain never sees a message —
+   only signed receipts, batched.
+
+   zone : MAINSTAGE        epoch #${chain.epoch}
+${prog}
+
+   off-chain → on-chain
+   ┌──────────────────────────────┐
+   │ pending receipts : ${String(stats.pending).padStart(3)}        │
+   │ pending $BAR0     : ${stats.pendingBar0.toFixed(3).padStart(7)}    │
+   │      │  batch (merkle)        │
+   │      ▼                        │
+   │ last root : ${root.padEnd(15)}  │
+   │ last batch: ${(chain.lastPayouts? chain.lastPayouts+" payouts / 1 tx":"—").padEnd(16)} │
+   └──────────────────────────────┘
+
+   recent on-chain txs
+${txs}
+
+   YOUR $BAR0
+     balance (claimed) : ${stats.balance.toFixed(3).padStart(8)}
+     claimable         : ${stats.claimable.toFixed(3).padStart(8)}  [K]
+     node cNFT #0421 · stake 50 · rep ${repBar(stats.rep)}`
+  );
+}
+function renderCard(){
+  const b=bars();
+  const meter=Array.from({length:5},(_,i)=>i<b?"▇":"░").join("");
+  const total=(stats.balance+stats.claimable+stats.pendingBar0).toFixed(3);
+  return (
+`   ╔══════════════════════════════════════╗
+   ║          I  WAS  INFRASTRUCTURE        ║
+   ║                                        ║
+   ║     signal   ${meter}  (${b}/5)              ║
+   ║     messages carried   ${String(stats.relayed).padStart(4)}            ║
+   ║     people served      ${String(stats.served.size).padStart(4)}            ║
+   ║     $BAR0 earned     ${total.padStart(8)}          ║
+   ║                                        ║
+   ║       "you were the cell tower"        ║
+   ║        NoBars · $BAR0 · bar0           ║
+   ╚══════════════════════════════════════╝`
+  );
+}
+
+function renderArrows(){
+  const a=document.getElementById("arrows");
+  if(chain.settling>0){a.className="arrows live"; a.innerHTML="▶<br>▶<br>▶";}
+  else {a.className="arrows"; a.innerHTML="│<br>│<br>│";}
+}
+
+const BANNER =
+`  ▁▃▅▇  N o B a r s  ▇▅▃▁     $BAR0  ·  bar0`;
+function paint(){
+  document.getElementById("mesh").textContent  = renderMesh();
+  document.getElementById("chain").textContent = renderChain();
+  document.getElementById("log").textContent   = logLines.slice(-7).join("\n");
+  renderArrows();
+  if(document.getElementById("overlay").classList.contains("show"))
+    document.getElementById("card").textContent = renderCard();
+}
+
+/* ───────────────────────── controls ───────────────────────── */
+const ACTIONS={
+  S:{label:"Send msg",   fn:()=>{const t=peers.filter(p=>path(me,p)); if(t.length) send(me,t[RI(t.length)],"msg"); else log("· no one reachable — get closer to the crowd");}},
+  A:{label:"Add phone",  fn:()=>addPeer(false)},
+  D:{label:"Remove",     fn:removePeer},
+  C:{label:"Challenge",  fn:challenge},
+  L:{label:"Make lazy",  fn:toggleLazy, warn:true},
+  F:{label:"Pocket-farm",fn:farmDemo, warn:true},
+  E:{label:"Settle epoch",fn:()=>settle(true)},
+  K:{label:"Claim $BAR0",fn:claim},
+  I:{label:"Infra card", fn:()=>{const o=document.getElementById("overlay"); o.classList.toggle("show"); paint();}},
+  P:{label:"Pause",      fn:()=>{flags.paused=!flags.paused; log(flags.paused?"⏸ paused":"▶ resumed");}},
+  B:{label:"Background", fn:()=>{flags.background=!flags.background; log(flags.background?"◐ backgrounded — iOS throttles relay (honest about the #1 risk)":"◑ foregrounded — full relay");}},
+  R:{label:"Reset",      fn:reset, warn:true},
+};
+function buildControls(){
+  const c=document.getElementById("controls"); c.innerHTML="";
+  for(const k in ACTIONS){
+    const b=document.createElement("button");
+    if(ACTIONS[k].warn) b.className="warn";
+    b.innerHTML='<span class="k">'+k+'</span> '+ACTIONS[k].label;
+    b.onclick=()=>{ACTIONS[k].fn(); paint();};
+    c.appendChild(b);
+  }
+}
+window.addEventListener("keydown",e=>{
+  const k=e.key.toUpperCase();
+  if(ACTIONS[k]){e.preventDefault(); ACTIONS[k].fn(); paint();}
+});
+
+/* ───────────────────────── boot ───────────────────────── */
+document.getElementById("banner").textContent=BANNER;
+buildControls();
+reset();
+log("welcome — this is a toy model of the NoBars design. messages stay off-chain (left);");
+log("Solana only settles receipts → $BAR0 (right). try Send, Add phones, then Settle epoch.");
+paint();
+setInterval(()=>{ step(); paint(); }, 100);
+</script>
+</body>
+</html>

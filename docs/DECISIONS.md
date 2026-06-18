@@ -6,10 +6,10 @@ This is the spine. Every other doc inherits these. Each decision is stated with 
 
 ## 0. The meme-coin reframe (overrides brief §4)
 
-The original brief insisted **"the token must exist — not a meme."** The owner has overridden this: **$BARS is a meme coin.** That changes the *job* of the token, not the existence of the product:
+The original brief insisted **"the token must exist — not a meme."** The owner has overridden this: **$BAR0 is a meme coin.** That changes the *job* of the token, not the existence of the product:
 
 - **Product's job:** make the meme credible and sticky. A mesh that visibly works with no signal is a self-selling demo and an infinitely screenshottable flex. Without a working product, this is just another dog coin.
-- **Token's job:** community, virality, and a "mine $BARS by relaying at the festival" distribution game. **Not** fee revenue. Fees/sinks exist to give the meme a price flywheel, not to fund the company.
+- **Token's job:** community, virality, and a "mine $BAR0 by relaying at the festival" distribution game. **Not** fee revenue. Fees/sinks exist to give the meme a price flywheel, not to fund the company.
 - **Consequence:** tokenomics flip from the brief's VC cap table toward **fair-launch, community-heavy, locked-LP** (see TOKEN.md). And every life-safety claim gets *more* conservative, not less — a meme must never imply guaranteed SOS.
 
 ---
@@ -20,7 +20,7 @@ The original brief insisted **"the token must exist — not a meme."** The owner
 >
 > Free mesh messengers die on **cold-start**. Nobody runs the app when nothing is happening, so it's empty in the exact moment you need it. Altruism doesn't seed a network; it only sustains one that already exists.
 >
-> NoBars solves cold-start with **money and memes** instead of altruism. The token turns *"leave your phone relaying at the festival"* into *"mine $BARS while you dance."* The meme turns the network into a **flex** — you weren't just a user, you were **infrastructure**, and you've got the bag and the bars-filled screenshot to prove it.
+> NoBars solves cold-start with **money and memes** instead of altruism. The token turns *"leave your phone relaying at the festival"* into *"mine $BAR0 while you dance."* The meme turns the network into a **flex** — you weren't just a user, you were **infrastructure**, and you've got the bag and the bars-filled screenshot to prove it.
 >
 > The flywheel: **working product → shareable meme → relay incentive → denser network → better product.** The product makes the meme believable. The meme makes the product spread (every filled-bars screenshot is a free ad). The token makes people show up and relay before they personally need delivery. No free messenger has a meme's distribution engine or emissions' bootstrap incentive. **That triangle is the moat.**
 
@@ -43,7 +43,7 @@ One-paragraph version for the deck: *"Other mesh apps ask you to be a good Samar
 
 | | |
 |---|---|
-| **Decision** | An **embedded wallet** is created silently in the background on first launch. The user sees **"points,"** never a seed phrase. Crypto surfaces progressively: earn → "these are real $BARS" → claim → (optional) export to self-custody. |
+| **Decision** | An **embedded wallet** is created silently in the background on first launch. The user sees **"points,"** never a seed phrase. Crypto surfaces progressively: earn → "these are real $BAR0" → claim → (optional) export to self-custody. |
 | **Why** | It's a meme coin — viral, zero-friction onboarding is the entire game. First-message-in-30-seconds-with-no-internet beats a self-custody lecture. A 19-year-old at a festival will not write down 12 words. |
 | **Consequence** | Self-custody is an **opt-in upgrade**, not the default. We must be explicit (legal + UX) that early balances are custodial-ish until exported. Wallet identity is for *value only* — never tied to messaging identity (see ARCHITECTURE.md, privacy). |
 | **Provider** | Embedded-wallet SDK (e.g., Privy / Turnkey / Dynamic class). Selection deferred to implementation; design assumes "seedless, recoverable, exportable." |

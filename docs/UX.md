@@ -28,7 +28,7 @@ Launch ──▶ "Turn on Bluetooth & Wi-Fi to find people nearby"  (one tap)
 - **Wallet is invisible at first.** User sees **"points,"** never a seed phrase.
 - **Crypto surfaces progressively:**
   1. *Day one:* you have "points" for relaying.
-  2. *Later:* "these points are real $BARS — claim them."
+  2. *Later:* "these points are real $BAR0 — claim them."
   3. *Power user:* staking, node operation, export to self-custody.
 - Self-custody is an **opt-in upgrade**, clearly explained when the user crosses a balance worth securing.
 
@@ -48,14 +48,14 @@ Launch ──▶ "Turn on Bluetooth & Wi-Fi to find people nearby"  (one tap)
 - A subtle "carried by N relays" hint on delivered messages — reinforces the mesh story without leaking the path.
 - Join a room via QR / link / proximity.
 
-### 3. Wallet / $BARS
-- Reads as **"points"** until the user opts deeper. Balance, **earnings** ("you relayed N messages for M people → X $BARS"), spend on priority/premium.
-- The **"I was infrastructure" earnings card** — a shareable, screenshot-optimized summary (bars filled, messages carried, people served, $BARS earned). The meme loop lives here.
+### 3. Wallet / $BAR0
+- Reads as **"points"** until the user opts deeper. Balance, **earnings** ("you relayed N messages for M people → X $BAR0"), spend on priority/premium.
+- The **"I was infrastructure" earnings card** — a shareable, screenshot-optimized summary (bars filled, messages carried, people served, $BAR0 earned). The meme loop lives here.
 - Progressive reveal of "this is a real token" → claim → export.
 
 ### 4. Node operator view (power users)
 - For people running relays: **coverage served, receipts, stake, rewards, reputation.**
-- Register device (cNFT), stake $BARS, watch challenge-pass rate + reputation trend.
+- Register device (cNFT), stake $BAR0, watch challenge-pass rate + reputation trend.
 - Honest dashboard: shows *verified unique deliveries*, not raw packet counts (mirrors the reward function).
 
 ### 5. Disaster mode (best-effort, clearly labeled)
@@ -77,7 +77,7 @@ Launch ──▶ "Turn on Bluetooth & Wi-Fi to find people nearby"  (one tap)
 
 ```
 open app at festival ──▶ bars fill from the crowd ──▶ message your friends offline
-        ──▶ earn $BARS for relaying ──▶ "I was infrastructure" card
+        ──▶ earn $BAR0 for relaying ──▶ "I was infrastructure" card
         ──▶ screenshot/post ──▶ friends download ──▶ denser mesh ──▶ better bars ──▶ repeat
 ```
 

@@ -43,7 +43,7 @@ The festival is the **demo, the growth loop, and the first real network** all at
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │  APP LAYER      Encrypted chat, peer/node radar, local        │
-│                 store-and-forward, silent wallet, BARS UX      │
+│                 store-and-forward, silent wallet, BAR0 UX      │
 ├─────────────────────────────────────────────────────────────┤
 │  MESH LAYER     BLE + Wi-Fi Direct/Aware (MVP);                │
 │                 LoRa + routers (later). Packet forwarding,     │
@@ -53,7 +53,7 @@ The festival is the **demo, the growth loop, and the first real network** all at
 │                 uptime/coverage challenges, anti-spam scoring  │
 │                 → produces signed, batchable "proof of relay"  │
 ├─────────────────────────────────────────────────────────────┤
-│  SOLANA LAYER   SPL token (BARS), node registry, staking,      │
+│  SOLANA LAYER   SPL token (BAR0), node registry, staking,      │
 │                 reward settlement, reputation checkpoints,      │
 │                 governance, treasury, cNFT node/device IDs      │
 └─────────────────────────────────────────────────────────────┘
@@ -92,18 +92,18 @@ Goal: pay nodes for **verified, useful, unique** message delivery — and make f
 
 ---
 
-## 4. Token design — BARS (SPL on Solana)
+## 4. Token design — BAR0 (SPL on Solana)
 
 ### Utility (why the token must exist — not a meme)
-- **Priority routing** — basic low-bandwidth messaging is free/near-free; pay BARS for urgent/priority delivery.
+- **Priority routing** — basic low-bandwidth messaging is free/near-free; pay BAR0 for urgent/priority delivery.
 - **Premium features** — larger transfers, group/broadcast channels, encrypted broadcast, temporary emergency networks, location-based mesh rooms.
-- **Relay rewards** — nodes earn BARS for verified relay/coverage (the Proof Layer).
+- **Relay rewards** — nodes earn BAR0 for verified relay/coverage (the Proof Layer).
 - **Staking** — node operators stake to run trusted relays; slashable for spam/dishonesty.
 - **Governance** — vote on public relay funding, sponsor coverage in specific zones.
 - **Provisioning** — register hardware nodes, activate relays, buy bandwidth credits; node licenses / device IDs as **compressed NFTs**.
 
 ### Supply (starting model — challenge it if you can do better)
-Fixed supply: **1,000,000,000 BARS**
+Fixed supply: **1,000,000,000 BAR0**
 - 30% node rewards
 - 20% community treasury
 - 15% ecosystem grants
@@ -128,14 +128,14 @@ Reward *unique pairs, signed receipts, geographic diversity, stake-weighted repu
 - **Voice/slogans:** "No towers. No bars. Still connected." · "Mining bandwidth, not blocks." · "Turn every phone into infrastructure." · "Proof of connection."
 
 ### Onboarding (zero crypto knowledge required)
-- Wallet is created **silently/seedlessly** in the background (embedded wallet). The user sees "points" / BARS, not seed phrases, on day one.
+- Wallet is created **silently/seedlessly** in the background (embedded wallet). The user sees "points" / BAR0, not seed phrases, on day one.
 - First screen to first message in under 30 seconds, **with no internet**.
 - Crypto surfaces *progressively*: claim rewards, then "this is a real token," then staking/nodes for power users.
 
 ### Core screens (design these)
 1. **Mesh radar / map** — who and what is in range right now; the bars-fill animation as peers appear.
 2. **Chat** — local rooms, friend-to-friend DMs, broadcast announcements, emergency alerts.
-3. **Wallet / BARS** — balance, earnings, spend on priority/features. Reads as "points" until the user opts deeper.
+3. **Wallet / BAR0** — balance, earnings, spend on priority/features. Reads as "points" until the user opts deeper.
 4. **Node operator view** — for people running relays: coverage served, receipts, stake, rewards, reputation.
 5. **(Disaster mode)** — "I'm safe" broadcast, local SOS channel, offline identity card, neighborhood alerts. Clearly labeled best-effort.
 
@@ -183,7 +183,7 @@ The architecture must be **hybrid-ready from day one** even though the MVP is ph
 1. **PRD** — the festival MVP scoped tightly: what ships, what's explicitly out.
 2. **Architecture design doc** — the 4 layers, with the off-chain/on-chain boundary drawn precisely (§0).
 3. **Proof-of-Relay design + threat model** — §3, the centerpiece. Reward function + anti-farming + settlement batching.
-4. **Token design doc** — BARS utility, supply, emission curve, the subsidy→demand transition metric.
+4. **Token design doc** — BAR0 utility, supply, emission curve, the subsidy→demand transition metric.
 5. **UX design** — onboarding flow + the 5 core screens (§5), wireframes, the bars-fill identity system.
 6. **Risk register** — §7, each risk with a concrete design mitigation.
 7. **Open decisions** — resolve §10 before any code.
